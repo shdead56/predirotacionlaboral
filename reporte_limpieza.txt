@@ -1,0 +1,10 @@
+============================================================
+REPORTE DE LIMPIEZA DE DATOS
+============================================================
+
+Fecha de análisis: 2025-10-28 23:37:51.752442
+
+Forma inicial: (1470, 35)
+Forma final: (1470, 35)
+Filas eliminadas: 0
+Duplicados encontrados: 0

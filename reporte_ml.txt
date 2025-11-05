@@ -1,0 +1,175 @@
+====================================================================================================
+REPORTE COMPLETO DE MODELOS DE MACHINE LEARNING
+Predicción de Rotación Laboral basada en Cultura Organizacional
+====================================================================================================
+
+Fecha de análisis: 2025-10-30 16:54:58.902525
+Total de modelos evaluados: 5
+
+====================================================================================================
+1. EXPLICACIÓN DE MÉTRICAS DE EVALUACIÓN
+====================================================================================================
+
+Las siguientes métricas se utilizan para evaluar el rendimiento de los modelos:
+
+• ACCURACY (Precisión Global):
+  - Porcentaje de predicciones correctas sobre el total
+  - Fórmula: (Verdaderos Positivos + Verdaderos Negativos) / Total
+  - Interpretación: Valores más altos (cercanos a 1) indican mejor rendimiento general
+
+• PRECISION (Precisión):
+  - De todos los casos predichos como 'rotación', cuántos realmente renunciaron
+  - Fórmula: Verdaderos Positivos / (Verdaderos Positivos + Falsos Positivos)
+  - Importancia: Crítica cuando los falsos positivos son costosos
+
+• RECALL (Sensibilidad):
+  - De todos los que realmente renunciaron, cuántos logramos identificar
+  - Fórmula: Verdaderos Positivos / (Verdaderos Positivos + Falsos Negativos)
+  - Importancia: Crítica cuando los falsos negativos son costosos
+
+• F1-SCORE:
+  - Media armónica de Precisión y Recall
+  - Fórmula: 2 × (Precision × Recall) / (Precision + Recall)
+  - Importancia: Útil cuando se busca un equilibrio entre ambas métricas
+
+• ROC-AUC:
+  - Mide la capacidad del modelo de distinguir entre clases
+  - Interpretación: Valores cercanos a 1 indican excelente capacidad discriminativa
+
+====================================================================================================
+2. COMPARACIÓN DE MODELOS
+====================================================================================================
+
+📊 RANKING DE MODELOS (ordenados por F1-Score):
+
+1. SVM
+   • Accuracy:  0.8197 (81.97%)
+   • Precision: 0.4531
+   • Recall:    0.6170
+   • F1-Score:  0.5225
+   • ROC-AUC:   0.8044
+
+2. Logistic Regression
+   • Accuracy:  0.7449 (74.49%)
+   • Precision: 0.3600
+   • Recall:    0.7660
+   • F1-Score:  0.4898
+   • ROC-AUC:   0.8108
+
+3. XGBoost
+   • Accuracy:  0.8605 (86.05%)
+   • Precision: 0.6875
+   • Recall:    0.2340
+   • F1-Score:  0.3492
+   • ROC-AUC:   0.7836
+
+4. MLP Neural Network
+   • Accuracy:  0.8639 (86.39%)
+   • Precision: 0.7692
+   • Recall:    0.2128
+   • F1-Score:  0.3333
+   • ROC-AUC:   0.7429
+
+5. Random Forest
+   • Accuracy:  0.8197 (81.97%)
+   • Precision: 0.2857
+   • Recall:    0.0851
+   • F1-Score:  0.1311
+   • ROC-AUC:   0.7865
+
+====================================================================================================
+3. ANÁLISIS DETALLADO DEL MEJOR MODELO
+====================================================================================================
+
+🏆 MEJOR MODELO: SVM
+
+• Accuracy:  0.8197 (81.97%)
+• Precision: 0.4531
+• Recall:    0.6170
+• F1-Score:  0.5225
+• ROC-AUC:   0.8044
+
+--- REPORTE DE CLASIFICACIÓN ---
+
+              precision    recall  f1-score   support
+
+           0       0.92      0.86      0.89       247
+           1       0.45      0.62      0.52        47
+
+    accuracy                           0.82       294
+   macro avg       0.69      0.74      0.71       294
+weighted avg       0.85      0.82      0.83       294
+
+
+--- MATRIZ DE CONFUSIÓN ---
+
+                     Predicción
+                No Rotación  Rotación
+  Real No Rot        212        35
+  Real Rot            18        29
+
+• Verdaderos Negativos: 212
+• Falsos Positivos: 35
+• Falsos Negativos: 18
+• Verdaderos Positivos: 29
+
+====================================================================================================
+4. VALIDACIÓN CRUZADA (5-FOLD)
+====================================================================================================
+
+La validación cruzada divide los datos en 5 partes, entrenando en 4 y
+probando en 1. Este proceso se repite 5 veces para obtener una evaluación
+más robusta del rendimiento del modelo.
+
+RESULTADOS:
+
+4. SVM
+   • F1-Score promedio: 0.5181
+   • Desviación estándar: 0.0523
+
+1. Logistic Regression
+   • F1-Score promedio: 0.4890
+   • Desviación estándar: 0.0444
+
+3. XGBoost
+   • F1-Score promedio: 0.3912
+   • Desviación estándar: 0.0736
+
+5. MLP Neural Network
+   • F1-Score promedio: 0.2861
+   • Desviación estándar: 0.0799
+
+2. Random Forest
+   • F1-Score promedio: 0.2537
+   • Desviación estándar: 0.0981
+
+====================================================================================================
+5. INTERPRETACIÓN Y RECOMENDACIONES
+====================================================================================================
+
+MEJOR MODELO: SVM
+F1-Score: 0.5225
+
+INTERPRETACIÓN: BUENO - El modelo tiene un rendimiento aceptable.
+
+RECOMENDACIONES:
+• Recolectar más datos si el dataset es pequeño
+• Ajustar hiperparámetros con GridSearch
+• Considerar técnicas de balanceo de clases (SMOTE)
+• Implementar modelos ensemble
+
+====================================================================================================
+RESUMEN FINAL
+====================================================================================================
+
+✓ Modelos entrenados: 5
+✓ Mejor modelo: SVM
+✓ F1-Score: 0.5225
+✓ Dataset: 1,470 registros
+
+ARCHIVOS GENERADOS:
+• reporte_ml.txt - Este reporte
+• comparacion_modelos.csv
+• cross_validation_results.csv
+
+====================================================================================================
